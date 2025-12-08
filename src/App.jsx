@@ -1,6 +1,6 @@
 import React from "react";
 import Header from "./components/Header";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { API_KEY } from "./constants";
 import CurrentWeather from "./components/CurrentWeather";
 import HourlyWeather from "./components/HourlyWeather";
@@ -9,24 +9,47 @@ import DailyWeather from "./components/DailyWeather";
 const App = () => {
    const [input, setInput] = useState("");
    const [weatherData, setWeatherData] = useState();
+   const [error, setError] = useState(false);
+   const [hour, setHour] = useState("");
 
+   
    const defaultCity = "mumbai";
-
+   
    const fetchWeather = async () => {
-      try {
-         const API_URL = `https://api.weatherapi.com/v1/forecast.json?key=${API_KEY}&q=${
-            input ? input : defaultCity
-         }&days=7`;
-         const response = await fetch(API_URL);
-         const data = await response.json();
-         setWeatherData(data);
-         console.log(data);
+     try {
+        setError(false);
+        const API_URL = `https://api.weatherapi.com/v1/forecast.json?key=${API_KEY}&q=${
+          input ? input : defaultCity
+        }&days=7`;
+        const response = await fetch(API_URL);
+        const data = await response.json();
+        if (data.error) {
+          setError(true);
+        } else {
+          setWeatherData(data);
+          console.log(data);
+        }
       } catch (err) {
-         console.log("error on fetching data", err);
+        console.log("error on fetching data", err);
+        setError(true);
       } finally {
-         setInput("");
+        setInput("");
       }
-   };
+    };
+    
+    const findHours = (date) => {
+       const myDate = new Date(date);
+       const hour = myDate.getHours();
+       return hour;
+    };
+ 
+    useEffect(() => {
+        setHour(findHours(weatherData?.location.localtime));
+    }, [weatherData]);
+
+   useEffect(() => {
+      fetchWeather();
+   }, [error]);
 
    return (
       <div className="w-full h-screen flex items-center bg-[#0e1e36] text-white">
@@ -49,11 +72,10 @@ const App = () => {
                         Find
                      </button>
                   </div>
-
-                  <CurrentWeather weatherData={weatherData} />
+                  <CurrentWeather weatherData={weatherData} hour={hour}/>
                </section>
                <section className="w-1/2 bg-[#0e1e36] p-3 rounded-xl">
-                  <HourlyWeather weatherData={weatherData} />
+                  <HourlyWeather weatherData={weatherData} hour={hour} findHours={findHours}/>
                   <DailyWeather weatherData={weatherData} />
                </section>
             </div>

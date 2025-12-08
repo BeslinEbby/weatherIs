@@ -1,6 +1,6 @@
 import React from 'react'
 
-const CurrentWeather = ({weatherData}) => {
+const CurrentWeather = ({weatherData, hour}) => {
   return (
      <section>
            <h1 className="text-xl text-center font-semibold my-4">
@@ -16,7 +16,7 @@ const CurrentWeather = ({weatherData}) => {
                  <p className="text-sm">{weatherData?.current.condition.text}</p>
               </div>
               <div className="text-center text-sm">
-                 <h4 className='mb-1'>{weatherData?.location.localtime.slice(10)} AM</h4>
+                 <h4 className='mb-1'>{hour>12 ? hour-12 : hour}{weatherData?.location.localtime.slice(13)} {hour>12 ? "PM" : "AM"}</h4>
                  <h4>{weatherData?.location.localtime.slice(0, 10)}</h4>
               </div>
            </div>

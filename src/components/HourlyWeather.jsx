@@ -1,19 +1,7 @@
 import React from "react";
 import { useEffect, useState } from "react";
 
-const HourlyWeather = ({weatherData}) => {
-
-  const [hour, setHour]=useState("")
-
-  const findHours = (date) => {
-     const myDate = new Date(date);
-     const hour = myDate.getHours();
-     return hour;
-  };
-
-  useEffect(() => {
-     setHour(findHours(weatherData?.location.localtime));
-  }, [weatherData]);
+const HourlyWeather = ({weatherData, hour, findHours}) => {
 
    return (
       <div className="mt-6 bg-[#09172A] p-2 rounded">
