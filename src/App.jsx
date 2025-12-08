@@ -5,6 +5,9 @@ import CurrentWeather from "./components/CurrentWeather";
 import HourlyWeather from "./components/HourlyWeather";
 import DailyWeather from "./components/DailyWeather";
 
+const apiKey = import.meta.env.VITE_API_KEY;
+
+
 const App = () => {
    const [input, setInput] = useState("");
    const [weatherData, setWeatherData] = useState();
@@ -17,7 +20,7 @@ const App = () => {
    const fetchWeather = async () => {
      try {
         setError(false);
-        const API_URL = `https://api.weatherapi.com/v1/forecast.json?key=${API_KEY}&q=${
+        const API_URL = `https://api.weatherapi.com/v1/forecast.json?key=${apiKey}&q=${
           input ? input : defaultCity
         }&days=7`;
         const response = await fetch(API_URL);
