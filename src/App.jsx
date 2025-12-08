@@ -2,6 +2,7 @@ import React from "react";
 import Header from "./components/Header";
 import { useState } from "react";
 import { API_KEY } from "./constants";
+import CurrentWeather from "./components/CurrentWeather";
 
 const App = () => {
    const [input, setInput] = useState("");
@@ -29,7 +30,7 @@ const App = () => {
          <div className="w-[1000px] h-full px-4 py-8 m-auto bg-[#0a1a32]">
             <Header />
             <div className="flex items-center justify-center gap-7">
-               <section className="w-1/3 rounded-2xl p-6 shadow-lg">
+               <section className="w-1/3 p-2 rounded-2xl shadow-lg bg-[#0e1e36]">
                   <div className="flex justify-center px-6">
                      <input
                         value={input}
@@ -45,6 +46,8 @@ const App = () => {
                         Find
                      </button>
                   </div>
+
+                  <CurrentWeather weatherData={weatherData} />
                </section>
             </div>
          </div>
