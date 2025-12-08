@@ -1,7 +1,6 @@
 import React from "react";
 import Header from "./components/Header";
 import { useState, useEffect } from "react";
-import { API_KEY } from "./constants";
 import CurrentWeather from "./components/CurrentWeather";
 import HourlyWeather from "./components/HourlyWeather";
 import DailyWeather from "./components/DailyWeather";
