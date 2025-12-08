@@ -3,12 +3,14 @@ import Header from "./components/Header";
 import { useState } from "react";
 import { API_KEY } from "./constants";
 import CurrentWeather from "./components/CurrentWeather";
+import HourlyWeather from "./components/HourlyWeather";
 
 const App = () => {
    const [input, setInput] = useState("");
-   const [weatherData, setWeatherData]=useState()
+   const [weatherData, setWeatherData] = useState();
+   const [hour, setHour] = useState("");
 
-   const defaultCity="mumbai"
+   const defaultCity = "mumbai";
 
    const fetchWeather = async () => {
       try {
@@ -16,7 +18,7 @@ const App = () => {
             input ? input : defaultCity
          }&days=7`;
          const response = await fetch(API_URL);
-         const data =await response.json();
+         const data = await response.json();
          setWeatherData(data);
          console.log(data);
       } catch (err) {
@@ -25,6 +27,8 @@ const App = () => {
          setInput("");
       }
    };
+
+
    return (
       <div className="w-full min-h-screen bg-[#0e1e36] text-white">
          <div className="w-[1000px] h-full px-4 py-8 m-auto bg-[#0a1a32]">
@@ -48,6 +52,9 @@ const App = () => {
                   </div>
 
                   <CurrentWeather weatherData={weatherData} />
+               </section>
+               <section className="w-1/2">
+                  <HourlyWeather weatherData={weatherData} />
                </section>
             </div>
          </div>
