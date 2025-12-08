@@ -4,11 +4,11 @@ import { useState } from "react";
 import { API_KEY } from "./constants";
 import CurrentWeather from "./components/CurrentWeather";
 import HourlyWeather from "./components/HourlyWeather";
+import DailyWeather from "./components/DailyWeather";
 
 const App = () => {
    const [input, setInput] = useState("");
    const [weatherData, setWeatherData] = useState();
-   const [hour, setHour] = useState("");
 
    const defaultCity = "mumbai";
 
@@ -28,13 +28,12 @@ const App = () => {
       }
    };
 
-
    return (
-      <div className="w-full min-h-screen bg-[#0e1e36] text-white">
-         <div className="w-[1000px] h-full px-4 py-8 m-auto bg-[#0a1a32]">
+      <div className="w-full h-screen flex items-center bg-[#0e1e36] text-white">
+         <div className="w-[1000px] h-fit px-12 py-8 m-auto bg-[#0a1a32] rounded-xl">
             <Header />
             <div className="flex items-center justify-center gap-7">
-               <section className="w-1/3 p-2 rounded-2xl shadow-lg bg-[#0e1e36]">
+               <section className="w-1/2 py-12 px-4 rounded-xl shadow-lg bg-[#0e1e36]">
                   <div className="flex justify-center px-6">
                      <input
                         value={input}
@@ -53,8 +52,9 @@ const App = () => {
 
                   <CurrentWeather weatherData={weatherData} />
                </section>
-               <section className="w-1/2">
+               <section className="w-1/2 bg-[#0e1e36] p-3 rounded-xl">
                   <HourlyWeather weatherData={weatherData} />
+                  <DailyWeather weatherData={weatherData} />
                </section>
             </div>
          </div>
